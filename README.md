@@ -91,6 +91,14 @@ The compose file configures internal service URLs. The API validates tokens usin
 - Restrict CORS, validate scopes/permissions, and use least-privilege roles.
 - Consider opaque-token introspection if required by your security architecture.
 
+## Run tests
+
+```bash
+dotnet test tests/IdentityLab.Api.Tests/IdentityLab.Api.Tests.csproj
+```
+
+The current unit tests cover Keycloak realm-role claim mapping, including unauthenticated principals and duplicate role claims.
+
 ## Project structure
 
 ```
@@ -102,6 +110,8 @@ The compose file configures internal service URLs. The API validates tokens usin
 │   ├── Security/
 │   ├── Program.cs
 │   └── appsettings.json
+├── tests/IdentityLab.Api.Tests/
+│   └── KeycloakRolesClaimsTransformationTests.cs
 ├── infra/keycloak/realm-export.json
 ├── .github/workflows/ci.yml
 ├── docker-compose.yml
